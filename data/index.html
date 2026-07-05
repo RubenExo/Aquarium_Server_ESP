@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Aquarium Light</title>
+        <link rel="icon" type="image/png" href="fish_tank.png" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js"></script>
+        <script>
+            loadValues();
+        </script>
+    </head>
+    <!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta
+                name="viewport"
+                content="width=device-width, initial-scale=1"
+            />
+            <title>Aquarium Controller</title>
+            <link
+                href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap"
+                rel="stylesheet"
+            />
+            <link rel="stylesheet" href="style.css" />
+            <script src="script.js"></script>
+        </head>
+        <body onload="loadValues()">
+            <div class="main-container">
+                <header>
+                    <h2>Aquarium Light Manager</h2>
+                    <img alt="Settings"
+                         class="settings-icon"
+                         onclick="toggleAdvancedSettings()"
+                         src="settings-icon.svg"/>
+                </header>
+
+                <div class="card no-highlight">
+                    <div class="section brightness">
+                        <div class="section-header">
+                            <h3>Max Brightness</h3>
+                            <span id="textSliderValue" class="value-display"
+                                >%SLIDERVALUE%</span>
+                        </div>
+                        <div class="range-wrapper" id = "singleSlider">
+                            <input
+                                type="range"
+                                onchange="updateSliderPWM(this)"
+                                id="pwmSlider"
+                                min="1"
+                                max="255"
+                                value="%SLIDERVALUE%"
+                                step="1"
+                                class="slider"
+                            />
+                        </div>
+
+                        <!-- Advance slider (hidden) -->
+                        <div class = "section advancedBrightness" id="dualSlider" style="display: none;">
+                            <div class="range-wrapper">
+                                <label for="pwmSliderLeft">
+                                    <p>Left :</p>
+                                    <p class = "dualSliderValue" id = "sliderLeftValue"> <strong>%SLIDERVALUELEFT%</strong></p>
+                                </label>
+                                <input
+                                    type="range"
+                                    onchange=updateDualSliderPWM()
+                                    id="pwmSliderLeft"
+                                    min="1"
+                                    max="255"
+                                    value="%SLIDERVALUELEFT%"
+                                    step="1"
+                                    class="slider"
+                                />
+                            </div>
+                            <div class="range-wrapper">
+                                <label for="pwmSliderRight">
+                                    <p>Right :</p>
+                                    <p class = "dualSliderValue" id = "sliderRightValue"> <strong>%SLIDERVALUERIGHT%</strong></p>
+                                </label>
+                                <input
+                                    type="range"
+                                    onchange=updateDualSliderPWM()
+                                    id="pwmSliderRight"
+                                    min="1"
+                                    max="255"
+                                    value="%SLIDERVALUERIGHT%"
+                                    step="1"
+                                    class="slider"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divider" />
+
+                    <div class="section time-settings">
+                        <h3>Schedule</h3>
+                        <div class="time-grid">
+                            <div class="input-group">
+                                <label for="onTime">ON Time</label>
+                                <input
+                                    type="time"
+                                    id="onTime"
+                                    name="onTime"
+                                    value="09:00"
+                                />
+                            </div>
+                            <div class="input-group">
+                                <label for="offTime">OFF Time</label>
+                                <input
+                                    type="time"
+                                    id="offTime"
+                                    name="offTime"
+                                    value="20:00"
+                                />
+                            </div>
+                        </div>
+                        <!--Time delay div-->
+                        <div class="section time-settings" id="delaySettings" style="display: none;">
+                            <h4>left-right delay:</h4>
+                            <div class = time-grid>
+                                <div class = "input-group">
+                                    <input
+                                        type="checkbox"
+                                        id="onDelay"
+                                        class = "toggleCheckbox"
+                                    />
+                                    <label for="onDelay" class="toggleContainer">
+                                        <div>L</div>
+                                        <div>R</div>
+                                    </label>
+
+                                    <label for="onDelayTime">ON Delay</label>
+                                    <input type="number"
+                                           id="onDelayTime"
+                                           name="delayTime"
+                                           value="0"
+                                           min="0"
+                                           max="120"/>
+                                </div>
+                                <div class = "input-group">
+                                    <input
+                                            type="checkbox"
+                                            id="offDelay"
+                                            class = "toggleCheckbox"
+                                    />
+                                    <label for="offDelay" class="toggleContainer">
+                                        <div>L</div>
+                                        <div>R</div>
+                                    </label>
+
+                                    <label for="offDelayTime">OFF Delay</label>
+                                    <input type="number"
+                                           id="offDelayTime"
+                                           name="delayTime"
+                                           value="0"
+                                           min="0"
+                                           max="120"/>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" onclick="saveTimes()">
+                            Save Schedule
+                        </button>
+                    </div>
+
+                    <hr class="divider" />
+
+                    <div class="section toggle-light">
+                        <div class="power-row">
+                            <div class="power-info">
+                                <h3>Light Control</h3>
+                                <p>
+                                    Current:
+                                    <span id="lightState" class="state-text"
+                                        >%LIGHTSTATE%</span
+                                    >
+                                </p>
+                            </div>
+                            <button
+                                id="toggleLightBtn"
+                                class="btn-primary %POWERBUTTONSTATE%"
+                                onclick="toggleLight()"
+                            >
+                                <svg
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                >
+                                    <path
+                                        d="M18.36 6.64a9 9 0 1 1-12.73 0"
+                                    ></path>
+                                    <line x1="12" y1="2" x2="12" y2="12"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class = "PowerLR" id = "advancedPowerSettings" style="display: none;">
+                        <h3>Advanced</h3>
+
+                        <div class = "input-group">
+                            <label for="leftPower">Left Power</label>
+                            <input
+                                    type="checkbox"
+                                    id="leftPower"
+                                    class = "toggleCheckbox"
+                                    onClick = toggleSeparatePower()
+                                    %LEFTLIGHTSTATE%
+                            />
+                            <label for="leftPower" class="toggleContainer">
+                                <div></div>
+                                <div></div>
+                            </label>
+                        </div>
+
+                        <div class = "input-group">
+                            <label for="rightPower">Right Power</label>
+                            <input
+                                    type="checkbox"
+                                    id="rightPower"
+                                    class = "toggleCheckbox"
+                                    onClick = toggleSeparatePower()
+                                    %RIGHTLIGHTSTATE%
+                            />
+                            <label for="rightPower" class="toggleContainer">
+                                <div></div>
+                                <div></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </body>
+    </html>
+</html>
