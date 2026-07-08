@@ -105,8 +105,7 @@ void setup() {
 
     setArduinoTime(timeClient.getHours(), timeClient.getMinutes(), timeClient.getSeconds());
 
-
-
+    setTimeTrigger(getOnTime(), getOffTime());
 }
 
 unsigned long last_time = millis();

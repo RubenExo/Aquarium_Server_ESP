@@ -18,7 +18,7 @@ String getOnTime() {
 
 String getOffTime() {
     prefs.begin("light_configs", true);
-    String timeOff = prefs.getString("timeOff", "21:00");
+    String timeOff = prefs.getString("timeOff", "23:00");
     prefs.end();
     return timeOff;
 }
