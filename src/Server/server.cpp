@@ -14,6 +14,7 @@ String onTime = getOnTime();
 String offTime = getOffTime();
 
 String processor(const String& var) {
+
   if (var == "SLIDERVALUE"){
     String value = String(brightness);
     return value;
@@ -47,6 +48,12 @@ String processor(const String& var) {
       return "checked";
     }
     return "";
+  }
+  if (var == "ONTIME") {
+    return onTime;
+  }
+  if (var == "OFFTIME") {
+    return offTime;
   }
   return String();
 }
