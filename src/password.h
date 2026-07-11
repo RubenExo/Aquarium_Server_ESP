@@ -1,0 +1,11 @@
+//
+// Created by User on 2026/07/11.
+//
+
+#ifndef AQUARIUM_SERVER_ESP_PASSWORD_H
+#define AQUARIUM_SERVER_ESP_PASSWORD_H
+
+#define PASSWORD "Smith101"
+#define SSID "D-Link-2.4G"
+
+#endif //AQUARIUM_SERVER_ESP_PASSWORD_H

@@ -8,16 +8,14 @@
 #include <Comms/Commands.h>
 #include <Server/server.h>
 #include <Server/config_saving.h>
-#include <env_reader.h>
+#include <password.h>
 
 #ifndef LED_PIN
 #define LED_PIN 2
 #endif
 
-auto env = loadEnv(".env");
-
-const char* ssid = env["SSID"].c_str();
-const char* password = env["PASSWORD"].c_str();
+const char* ssid = SSID;
+const char* password = PASSWORD;
 
 
 
